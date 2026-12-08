@@ -1,100 +1,88 @@
 # N-Queens Visualizer
 
-An interactive Python application that helps you understand how different algorithms solve the N-Queens problem.
+**English** | [فارسی](README_FA.md)
 
-This project was developed as part of an Artificial Intelligence course. It focuses on visualizing the search process, understanding different problem-solving methods, and comparing their performance.
+An interactive Python application for exploring how different algorithms solve the N-Queens problem. Developed as part of an Artificial Intelligence course, it visualizes the search process and compares algorithm performance.
+
+![Backtracking solution](screenshots/backtracking-solution.jpg)
 
 ## The N-Queens Problem
 
-The goal is to place N queens on an N × N chessboard so that no two queens attack each other.
-
-The problem is modeled as a Constraint Satisfaction Problem (CSP), where queens cannot share the same row, column, or diagonal.
+The goal is to place N queens on an N × N chessboard so that no two queens share a row, column, or diagonal. The problem is modeled as a Constraint Satisfaction Problem (CSP), with one variable per row and possible column positions as its domain.
 
 ## Algorithms
 
-The application implements three different approaches:
-
-### Backtracking
-
-Places queens one row at a time and goes back whenever a placement leads to a dead end.
-
-### Forward Checking with MRV
-
-Removes invalid choices from the remaining domains and selects the variable with the fewest available values to make the search more efficient.
-
-### Genetic Algorithm
-
-Uses a population of candidate solutions and improves them through selection, crossover, and mutation. The goal is to find a configuration with zero conflicts.
+- **Backtracking:** Places queens one row at a time and revisits earlier choices when a dead end is reached.
+- **Forward Checking + MRV:** Removes invalid values from remaining domains and selects the unassigned variable with the fewest available values.
+- **Genetic Algorithm:** Evolves a population of candidate solutions through selection, crossover, and mutation, aiming for zero diagonal conflicts.
 
 ## Features
 
-- Interactive chessboard visualization
-- Adjustable board size from 4 to 12 queens
+- Interactive chessboard for 4 to 12 queens
 - Step-by-step visualization of all three algorithms
-- Start, pause, resume, and reset controls
-- Adjustable animation speed
-- Real-time algorithm statistics
-- Performance comparison
-- CSV export of benchmark results
+- Start, pause, resume, next-step, and reset controls
+- Adjustable animation speed and event logs
+- Genetic algorithm fitness chart
+- Performance comparison and CSV export
 - Persian graphical user interface
 
-## Technologies
+## Screenshots
 
-- Python 3
-- Tkinter
-- Constraint Satisfaction Problems (CSP)
-- Search and evolutionary algorithms
+The interface is currently in Persian. The following screenshots show a six-queen example.
+
+### Main interface
+
+![Main interface](screenshots/main-interface.jpg)
+
+### Backtracking: conflict detection
+
+![Backtracking conflict](screenshots/backtracking-conflict.jpg)
+
+A conflicting placement is highlighted in red.
+
+### Forward Checking + MRV
+
+![Forward checking](screenshots/forward-checking-mrv.jpg)
+
+Crosses indicate values removed from the remaining domains.
+
+### Genetic Algorithm
+
+![Genetic algorithm](screenshots/genetic-algorithm.jpg)
+
+The fitness chart shows the best candidate reaching zero conflicts at generation 7 in this run.
+
+### Performance comparison
+
+![Performance comparison](screenshots/performance-comparison.webp)
+
+The pictured version displays execution time, peak Python-object memory, CPU time, evaluation counts, success rates, and nodes or generations.
 
 ## Getting Started
 
-### Requirements
-
-- Python 3
-- Tkinter
-
-No additional third-party Python packages are required.
-
-### Installation
-
-Clone the repository:
+Requires Python 3 with Tkinter available. No additional third-party Python packages are required for the previously reviewed version.
 
 ```bash
 git clone https://github.com/fereshtehmolaeipour/nqueens-visualizer.git
-```
-
-Open the project directory:
-
-```bash
 cd nqueens-visualizer
-```
-
-Run the application:
-
-```bash
 python main.py
 ```
 
-On macOS or Linux, you may need to use:
-
-```bash
-python3 main.py
-```
-
-For more information about running the application on Windows, see the [Windows Guide](README_Windows.md).
+On macOS or Linux, use `python3 main.py` if needed. See the [Windows guide](README_Windows.md) for more details.
 
 ## Performance Comparison
 
-The following results were recorded for the 8-Queens problem on Windows during the project evaluation.
+Example results for N = 6, taken from the comparison screenshot above:
 
-| Algorithm | Execution Time | Evaluations |
-| --- | ---: | ---: |
-| Backtracking | 9.30 ms | 876 |
-| Forward Checking + MRV | 0.53 ms | 75 |
-| Genetic Algorithm | 3.58 ms | 278 |
+| Algorithm | Median time (ms) | Median evaluations | Median peak memory (KB) | Success |
+| --- | ---: | ---: | ---: | --- |
+| Backtracking | 11.93 | 171 | 5.5 | 7/7 |
+| Forward Checking + MRV | 1.68 | 27 | 27.9 | 7/7 |
+| Genetic Algorithm | 12.55 | 174.5 | 28.9 | 30/30 |
 
-Forward Checking with MRV achieved the fastest execution time in this experiment.
+Forward Checking + MRV was fastest in this experiment, while Backtracking used the least reported peak memory. Evaluation counts represent different operations and are not directly comparable. Results depend on hardware, settings, and random seeds. Peak memory here refers to Python-object memory, not total system RAM usage.
 
-Evaluation counts represent different operations in each algorithm and should not be compared directly. Execution times may also vary depending on hardware and runtime conditions.
+The memory and CPU metrics are documented from the pictured application version; their availability in the repository source has not yet been independently verified.
 
 ## Project Structure
 
@@ -107,33 +95,29 @@ nqueens-visualizer/
 ├── genetic_algorithm.py
 ├── benchmark.py
 ├── README.md
-└── README_Windows.md
+├── README_FA.md
+├── README_Windows.md
+└── screenshots/
 ```
 
-| File | Description |
+| File | Purpose |
 | --- | --- |
-| main.py | Application entry point |
-| ui.py | Graphical interface and visualization |
-| solver.py | Backtracking solver |
-| forward_checking.py | Forward Checking and MRV solver |
-| genetic_algorithm.py | Genetic Algorithm implementation |
-| benchmark.py | Performance measurement and comparison |
+| `main.py` | Application entry point |
+| `ui.py` | Graphical interface and visualization |
+| `solver.py` | Backtracking solver |
+| `forward_checking.py` | Forward Checking and MRV solver |
+| `genetic_algorithm.py` | Genetic Algorithm solver |
+| `benchmark.py` | Performance comparison |
 
-## Current Limitations
+## Limitations and Future Improvements
 
-- The application supports board sizes from 4 to 12.
-- The Genetic Algorithm does not guarantee a valid solution in every run.
-- Memory consumption is not measured numerically.
+- Extend support beyond 12 queens.
+- Add English language support to the interface.
+- Explore additional genetic algorithm settings and optimization methods.
+- Evaluate performance across larger board sizes.
 
-## Future Improvements
-
-- Support larger board sizes
-- Add memory usage measurement
-- Allow users to customize genetic algorithm parameters
-- Add more search and optimization algorithms
+The Genetic Algorithm does not guarantee a valid solution in every run.
 
 ## Author
 
 Fereshteh Molaeipour
-
-Developed as an academic project to explore artificial intelligence, constraint satisfaction, and algorithm visualization.
